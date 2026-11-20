@@ -1,78 +1,59 @@
-// Sunset Cover Studio — ?shot= scenes.
+// Sunset Cover Studio — screenshot modes for the ?shot= query parameter.
 //
-// The app opens in three modes, picked by the query string:
-//   (no shot)      the editor, as a person uses it.
-//   ?shot=editor   the editor with sample photos loaded and the caption
-//                  from the query, ready for a screenshot.
-//   ?shot=cover    the cover alone, full-bleed, no editor chrome.
-//   ?shot=export   the cover alone at its exact export size, with the PNG
-//                  bytes exposed for capture.
-// A headless driver waits for window.__shotReady, reads window.__shotError
-// when one is set, and in export mode reads window.__exportPNG (a PNG data
-// URL) and window.__exportSize ("1920x1080").
+// The editor is a normal web page; the screenshot driver loads it with
+// ?shot=editor (a still of the editor) or ?shot=export&size=WxH (the exact
+// PNG bytes the Export button would save). Both modes report through
+// window.__shotReady / window.__shotError so the driver knows when the
+// picture is done, and the export mode publishes window.__exportSize and
+// window.__exportPNG.
 
-import { SIZES } from './cover.js';
+import { exportPNG, SIZES } from './cover.js';
 
-const SAMPLE_NAMES = ['boulevard', 'pier'];
-
-/** The query's parameters, with the app's defaults underneath. */
-export function shotParams() {
-  const query = new URLSearchParams(window.location.search);
-  return {
-    shot: query.get('shot') || '',
-    caption: query.get('caption'),
-    subtitle: query.get('subtitle'),
-    layout: query.get('layout'),
-    size: query.get('size'),
-    color: query.get('color'),
-    photo: query.get('photo'),
-    grades: query.get('grades'),
-  };
+function params() {
+  return new URLSearchParams(window.location.search);
 }
 
-/** Apply the shot parameters to the editor state. */
-export function applyShotParams(state, params) {
-  if (params.caption !== null) state.caption = params.caption;
-  if (params.subtitle !== null) state.subtitle = params.subtitle;
-  if (params.layout && ['grid', 'stripes', 'boulevard'].includes(params.layout)) state.layout = params.layout;
-  if (params.size) {
-    // A size arrives as a radio value ('wide') or as dimensions ('1920x1080').
-    if (Object.hasOwn(SIZES, params.size)) state.size = params.size;
-    else {
-      const named = Object.entries(SIZES).find(([, dims]) => `${dims[0]}x${dims[1]}` === params.size);
-      if (named) state.size = named[0];
-    }
+// Apply the shot's overrides (layout, caption, subtitle, colour, size) to
+// the state before anything is drawn.
+export function applyShotParams(state) {
+  const q = params();
+  if (q.get('layout')) state.layout = q.get('layout');
+  if (q.get('size')) {
+    const [w, h] = q.get('size').split('x').map((n) => parseInt(n, 10));
+    const found = Object.entries(SIZES).find(([, s]) => s.w === w && s.h === h);
+    if (found) state.size = found[0];
   }
-  if (params.color && ['white', 'pink', 'gold', 'cyan'].includes(params.color)) state.color = params.color;
-  if (params.photo && SAMPLE_NAMES.includes(params.photo)) {
-    state.panels.forEach((panel) => { panel.sample = params.photo; });
-  }
-  if (params.grades) {
-    const grades = params.grades.split(',');
-    grades.forEach((grade, i) => {
-      if (state.panels[i] && ['sunset', 'neon', 'bw', 'as-shot'].includes(grade)) state.panels[i].grade = grade;
-    });
-  }
+  if (q.get('caption')) state.caption = q.get('caption');
+  if (q.get('subtitle')) state.subtitle = q.get('subtitle');
+  if (q.get('color')) state.color = q.get('color');
+  return q.get('shot');
 }
 
-/**
- * Finish a ?shot= scene: render once the photos and fonts are ready, then
- * report readiness through the window flags the driver reads. `render` draws
- * the current state on `canvas`; `ready` resolves when the photos and the
- * cover font have loaded. In export mode the PNG bytes are exposed too.
- */
-export async function finishShotMode(canvas, state, render, ready) {
+// Run the requested shot. Returns true when a shot was requested (whether
+// it succeeded or not — failures are reported through __shotError).
+export async function runShot(state, renderPreview) {
+  const q = params();
+  const shot = q.get('shot');
+  if (!shot) return false;
   try {
-    await ready;
-    render();
-    const params = shotParams();
-    if (params.shot === 'export') {
-      window.__exportPNG = canvas.toDataURL('image/png');
-      window.__exportSize = `${canvas.width}x${canvas.height}`;
+    if (shot === 'editor') {
+      renderPreview();
+    } else if (shot === 'export') {
+      const size = q.get('size') || '1920x1080';
+      const [w, h] = size.split('x').map((n) => parseInt(n, 10));
+      if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) {
+        throw new Error(`bad export size: ${size}`);
+      }
+      renderPreview();
+      window.__exportSize = `${w}x${h}`;
+      window.__exportPNG = exportPNG(state, w, h);
+    } else {
+      throw new Error(`unknown shot: ${shot}`);
     }
     window.__shotReady = true;
-  } catch (error) {
-    window.__shotError = String(error && error.message ? error.message : error);
+  } catch (err) {
+    window.__shotError = String(err && err.message ? err.message : err);
     window.__shotReady = true;
   }
+  return true;
 }

@@ -11,7 +11,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-app.ts';
@@ -21,10 +21,16 @@ import { buildDossier } from './vendor/makefun-app.ts';
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const repoDir = dirname(fileURLToPath(import.meta.url));
 
-// Empty the output directory first, so a second run writes exactly the
-// same bytes as the first instead of merging into an older run's files.
-rmSync(outDir, { recursive: true, force: true });
+// Empty the output directory WITHOUT removing the directory itself. In
+// grading /output is a mounted volume on a read-only filesystem and the
+// grader's user (65534) cannot remove the mount point, so deleting the
+// directory itself throws and the run exits 1 — that is what rejected the
+// previous entry. Removing each child instead leaves the directory in place
+// and works in both the grader and a plain local run.
 mkdirSync(outDir, { recursive: true });
+for (const name of readdirSync(outDir)) {
+  rmSync(join(outDir, name), { recursive: true, force: true });
+}
 
 // Hand in the app and the screenshots, whole.
 cpSync(join(repoDir, 'app'), join(outDir, 'app'), { recursive: true });

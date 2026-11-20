@@ -1,17 +1,15 @@
-/* Sunset Cover Studio — editor styling.
-   Dark dusk theme with neon accents; the cover itself is drawn on canvas. */
-
+/* Sunset Cover Studio — editor theme: deep purple night, sunset accents. */
 @font-face {
-  font-family: 'Cover Sans';
-  src: url('fonts/DejaVuSans.ttf') format('truetype');
+  font-family: "DejaVu Sans";
+  src: url("fonts/DejaVuSans.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Cover Sans';
-  src: url('fonts/DejaVuSans-Bold.ttf') format('truetype');
+  font-family: "DejaVu Sans";
+  src: url("fonts/DejaVuSans-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -19,204 +17,190 @@
 
 * { box-sizing: border-box; }
 
-html, body { margin: 0; padding: 0; }
-
 body {
-  background: #12081f;
-  color: #f5eefc;
-  font-family: 'Cover Sans', 'DejaVu Sans', sans-serif;
-  font-size: 14px;
+  margin: 0;
+  background: #150826;
+  color: #f3e9ff;
+  font-family: "DejaVu Sans", system-ui, sans-serif;
+  font-size: 15px;
   line-height: 1.45;
 }
 
-.topbar {
+header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 18px;
-  background: linear-gradient(90deg, #2b1055, #7a1e6e 55%, #c22a5e);
+  padding: 16px 20px;
+  background: linear-gradient(90deg, #3b1160, #a3136b 70%, #c22a6d);
   border-bottom: 2px solid #ffc94d;
 }
 
-.brand h1 {
+header h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #fff;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
 }
 
-.tagline { margin: 2px 0 0; font-size: 12px; color: #ffe9f5; opacity: 0.92; }
+header p { margin: 4px 0 0; color: #ffd9ec; }
 
 #export {
   flex: none;
-  padding: 10px 22px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #1d0b33;
-  background: #ffc94d;
-  border: 2px solid #fff3d6;
+  padding: 12px 22px;
+  border: 2px solid #7a4d00;
   border-radius: 8px;
+  background: #ffc94d;
+  color: #241040;
+  font: 700 16px "DejaVu Sans", sans-serif;
   cursor: pointer;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
 }
 
-#export:hover { background: #ffd97a; }
-#export:active { transform: translateY(2px); box-shadow: none; }
+#export:hover { background: #ffd76a; }
 
-.layout {
-  display: flex;
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 16px;
-  align-items: flex-start;
-  padding: 14px 18px 20px;
+  padding: 16px 20px 28px;
+  align-items: start;
 }
 
-.stage { flex: 1 1 auto; min-width: 0; }
-
-#cover {
+.stage canvas {
   display: block;
   width: 100%;
   height: auto;
-  background: #1d0b33;
-  border: 2px solid #4b2a6e;
+  border: 2px solid #5b2a86;
   border-radius: 6px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+  background: #1a1033;
 }
 
 #status {
   margin: 10px 0 0;
-  font-size: 13px;
-  color: #d9c2f2;
+  color: #c9a8e8;
 }
 
-.controls {
-  flex: 0 0 330px;
-  max-height: calc(100vh - 90px);
-  overflow-y: auto;
-  padding: 12px 14px 16px;
-  background: #1d0f33;
-  border: 1px solid #4b2a6e;
+.controls section {
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid #5b2a86;
   border-radius: 8px;
+  background: #221040;
 }
-
-.controls section { margin-bottom: 16px; }
-.controls section:last-child { margin-bottom: 0; }
 
 .controls h2 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-size: 12px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #ff9ad5;
+  color: #ff9ecf;
 }
 
-.seg {
+.choices {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choices label {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
-}
-
-.seg label {
-  padding: 6px 10px;
-  background: #2b1055;
-  border: 1px solid #5b3a86;
-  border-radius: 6px;
+  padding: 7px 12px;
+  border: 1px solid #7a4dbb;
+  border-radius: 999px;
+  background: #2c1550;
   cursor: pointer;
-  font-size: 13px;
 }
 
-.seg label:has(input:checked) {
+.choices label:has(input:checked) {
   background: #ff7ad9;
-  border-color: #ffd7ef;
-  color: #1d0b33;
+  border-color: #ff7ad9;
+  color: #241040;
   font-weight: 700;
 }
 
-.seg input { accent-color: #ff7ad9; }
+.choices input { accent-color: #ffc94d; }
 
-.field { display: block; margin-bottom: 8px; font-size: 13px; color: #d9c2f2; }
+.colors label::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--swatch, #fff);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
 
-.field input[type="text"] {
+.controls label {
+  display: block;
+  margin: 0 0 10px;
+  color: #d9c2f2;
+}
+
+.controls input[type="text"],
+.controls select {
   display: block;
   width: 100%;
   margin-top: 4px;
   padding: 8px 10px;
-  font-family: inherit;
-  font-size: 14px;
-  color: #fff;
-  background: #12081f;
-  border: 1px solid #5b3a86;
+  border: 1px solid #7a4dbb;
   border-radius: 6px;
+  background: #150826;
+  color: #fff;
+  font: inherit;
 }
 
-.field input[type="text"]:focus { outline: 2px solid #ff7ad9; }
+.controls input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  accent-color: #ffc94d;
+}
 
 #fill-samples {
   width: 100%;
-  margin-bottom: 10px;
-  padding: 9px 12px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  color: #fff;
-  background: #8e2a7a;
-  border: 1px solid #ff9ad5;
+  padding: 10px;
+  border: 1px solid #b04d8f;
   border-radius: 6px;
+  background: #8d2a68;
+  color: #fff;
+  font: 700 14px "DejaVu Sans", sans-serif;
   cursor: pointer;
 }
 
-#fill-samples:hover { background: #a8328f; }
-
-#panels { display: flex; flex-direction: column; gap: 10px; }
+#fill-samples:hover { background: #a3136b; }
 
 .panel {
-  padding: 10px 12px;
-  background: #241640;
-  border: 1px solid #4b2a6e;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #4a2a72;
   border-radius: 6px;
+  background: #1a0c33;
 }
 
-.panel h3 { margin: 0 0 8px; font-size: 13px; color: #ffd97a; }
-
-.panel label { display: block; margin-bottom: 6px; font-size: 12px; color: #d9c2f2; }
-
-.panel input[type="range"], .panel select {
-  display: block;
-  width: 100%;
-  margin-top: 2px;
+.panel.selected {
+  border-color: #ffc94d;
+  box-shadow: 0 0 0 1px #ffc94d;
 }
 
-.panel input[type="range"] { accent-color: #ff7ad9; }
+.panel h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #ffc94d;
+}
 
-.panel select {
-  padding: 6px;
-  font-family: inherit;
+.panel .pick {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border: 1px solid #7a4dbb;
+  border-radius: 6px;
+  background: #2c1550;
+  color: #f3e9ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.panel input[type="file"] {
+  margin-top: 4px;
   font-size: 13px;
-  color: #fff;
-  background: #12081f;
-  border: 1px solid #5b3a86;
-  border-radius: 4px;
-}
-
-.panel .file input { margin-top: 4px; font-size: 12px; }
-
-/* Cover-only scenes (?shot=cover and ?shot=export): just the canvas. */
-body.cover-only { background: #12081f; }
-body.cover-only .topbar,
-body.cover-only .controls,
-body.cover-only #status { display: none; }
-body.cover-only .layout { display: block; padding: 0; }
-body.cover-only .stage { width: 100%; }
-body.cover-only #cover {
-  width: auto;
-  max-width: 100vw;
-  max-height: 100vh;
-  margin: 0 auto;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
 }
