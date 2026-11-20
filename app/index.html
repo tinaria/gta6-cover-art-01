@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Cover Studio — GTA-style cover maker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Sunset Cover Studio</h1>
+    <p class="tagline">Turn a photo and a caption into poster cover art. Photos stay on your machine.</p>
+  </div>
+  <button id="export" type="button">Export PNG</button>
+</header>
+<main class="layout">
+  <section class="stage">
+    <canvas id="cover" width="1920" height="1080"></canvas>
+    <p id="status" role="status">Loading…</p>
+  </section>
+  <aside class="controls">
+    <section>
+      <h2>Layout</h2>
+      <div class="seg">
+        <label><input type="radio" name="layout" value="grid" checked> Vice grid</label>
+        <label><input type="radio" name="layout" value="stripes"> Neon stripes</label>
+        <label><input type="radio" name="layout" value="boulevard"> Boulevard</label>
+      </div>
+    </section>
+    <section>
+      <h2>Size</h2>
+      <div class="seg">
+        <label><input type="radio" name="size" value="square"> 1080 &times; 1080</label>
+        <label><input type="radio" name="size" value="portrait"> 1080 &times; 1350</label>
+        <label><input type="radio" name="size" value="wide" checked> 1920 &times; 1080</label>
+      </div>
+    </section>
+    <section>
+      <h2>Caption</h2>
+      <label class="field">Caption
+        <input id="caption" type="text" value="Sunset Heist" maxlength="40">
+      </label>
+      <label class="field">Subtitle
+        <input id="subtitle" type="text" value="THE JOB STARTS AT SUNDOWN" maxlength="60">
+      </label>
+      <div class="seg" id="colors">
+        <label><input type="radio" name="color" value="white"> White</label>
+        <label><input type="radio" name="color" value="pink"> Pink</label>
+        <label><input type="radio" name="color" value="gold" checked> Gold</label>
+        <label><input type="radio" name="color" value="cyan"> Cyan</label>
+      </div>
+    </section>
+    <section>
+      <h2>Photos</h2>
+      <button id="fill-samples" type="button">Load sample photos</button>
+      <div id="panels">
+        <article class="panel" data-panel="0">
+          <h3>Panel 1 &mdash; hero</h3>
+          <label class="file">Choose a photo
+            <input type="file" accept="image/*">
+          </label>
+          <label>Zoom <input class="zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+          <label>Left&ndash;right <input class="panx" type="range" min="-1" max="1" step="0.01" value="0"></label>
+          <label>Up&ndash;down <input class="pany" type="range" min="-1" max="1" step="0.01" value="0.85"></label>
+          <label>Grade
+            <select class="grade">
+              <option value="neon" selected>Neon</option>
+              <option value="sunset">Sunset</option>
+              <option value="bw">Black &amp; white</option>
+              <option value="as-shot">As shot</option>
+            </select>
+          </label>
+        </article>
+        <article class="panel" data-panel="1">
+          <h3>Panel 2</h3>
+          <label class="file">Choose a photo
+            <input type="file" accept="image/*">
+          </label>
+          <label>Zoom <input class="zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+          <label>Left&ndash;right <input class="panx" type="range" min="-1" max="1" step="0.01" value="0"></label>
+          <label>Up&ndash;down <input class="pany" type="range" min="-1" max="1" step="0.01" value="0.75"></label>
+          <label>Grade
+            <select class="grade">
+              <option value="neon">Neon</option>
+              <option value="sunset" selected>Sunset</option>
+              <option value="bw">Black &amp; white</option>
+              <option value="as-shot">As shot</option>
+            </select>
+          </label>
+        </article>
+        <article class="panel" data-panel="2">
+          <h3>Panel 3</h3>
+          <label class="file">Choose a photo
+            <input type="file" accept="image/*">
+          </label>
+          <label>Zoom <input class="zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+          <label>Left&ndash;right <input class="panx" type="range" min="-1" max="1" step="0.01" value="0"></label>
+          <label>Up&ndash;down <input class="pany" type="range" min="-1" max="1" step="0.01" value="0.9"></label>
+          <label>Grade
+            <select class="grade">
+              <option value="neon">Neon</option>
+              <option value="sunset">Sunset</option>
+              <option value="bw" selected>Black &amp; white</option>
+              <option value="as-shot">As shot</option>
+            </select>
+          </label>
+        </article>
+      </div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

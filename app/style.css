@@ -1,0 +1,222 @@
+/* Sunset Cover Studio — editor styling.
+   Dark dusk theme with neon accents; the cover itself is drawn on canvas. */
+
+@font-face {
+  font-family: 'Cover Sans';
+  src: url('fonts/DejaVuSans.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cover Sans';
+  src: url('fonts/DejaVuSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #12081f;
+  color: #f5eefc;
+  font-family: 'Cover Sans', 'DejaVu Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: linear-gradient(90deg, #2b1055, #7a1e6e 55%, #c22a5e);
+  border-bottom: 2px solid #ffc94d;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.tagline { margin: 2px 0 0; font-size: 12px; color: #ffe9f5; opacity: 0.92; }
+
+#export {
+  flex: none;
+  padding: 10px 22px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #1d0b33;
+  background: #ffc94d;
+  border: 2px solid #fff3d6;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+#export:hover { background: #ffd97a; }
+#export:active { transform: translateY(2px); box-shadow: none; }
+
+.layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 18px 20px;
+}
+
+.stage { flex: 1 1 auto; min-width: 0; }
+
+#cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1d0b33;
+  border: 2px solid #4b2a6e;
+  border-radius: 6px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+}
+
+#status {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #d9c2f2;
+}
+
+.controls {
+  flex: 0 0 330px;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  padding: 12px 14px 16px;
+  background: #1d0f33;
+  border: 1px solid #4b2a6e;
+  border-radius: 8px;
+}
+
+.controls section { margin-bottom: 16px; }
+.controls section:last-child { margin-bottom: 0; }
+
+.controls h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff9ad5;
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg label {
+  padding: 6px 10px;
+  background: #2b1055;
+  border: 1px solid #5b3a86;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.seg label:has(input:checked) {
+  background: #ff7ad9;
+  border-color: #ffd7ef;
+  color: #1d0b33;
+  font-weight: 700;
+}
+
+.seg input { accent-color: #ff7ad9; }
+
+.field { display: block; margin-bottom: 8px; font-size: 13px; color: #d9c2f2; }
+
+.field input[type="text"] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #fff;
+  background: #12081f;
+  border: 1px solid #5b3a86;
+  border-radius: 6px;
+}
+
+.field input[type="text"]:focus { outline: 2px solid #ff7ad9; }
+
+#fill-samples {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: #8e2a7a;
+  border: 1px solid #ff9ad5;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#fill-samples:hover { background: #a8328f; }
+
+#panels { display: flex; flex-direction: column; gap: 10px; }
+
+.panel {
+  padding: 10px 12px;
+  background: #241640;
+  border: 1px solid #4b2a6e;
+  border-radius: 6px;
+}
+
+.panel h3 { margin: 0 0 8px; font-size: 13px; color: #ffd97a; }
+
+.panel label { display: block; margin-bottom: 6px; font-size: 12px; color: #d9c2f2; }
+
+.panel input[type="range"], .panel select {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.panel input[type="range"] { accent-color: #ff7ad9; }
+
+.panel select {
+  padding: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #fff;
+  background: #12081f;
+  border: 1px solid #5b3a86;
+  border-radius: 4px;
+}
+
+.panel .file input { margin-top: 4px; font-size: 12px; }
+
+/* Cover-only scenes (?shot=cover and ?shot=export): just the canvas. */
+body.cover-only { background: #12081f; }
+body.cover-only .topbar,
+body.cover-only .controls,
+body.cover-only #status { display: none; }
+body.cover-only .layout { display: block; padding: 0; }
+body.cover-only .stage { width: 100%; }
+body.cover-only #cover {
+  width: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
